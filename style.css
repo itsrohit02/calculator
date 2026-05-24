@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Centers the calculator on a dark gradient background. */
+body {
+    min-height: 100vh;
+    background: linear-gradient(45deg, #0a0a0a, #3a4452);
+    color: #ffffff;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.app-shell {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+}
+
+/* Main calculator body, kept close to the original transparent style. */
+.calculator {
+    width: min(100%, 350px);
+    padding: 20px;
+    border: 1px solid #717377;
+    border-radius: 16px;
+    background: transparent;
+    box-shadow: 0 3px 15px rgba(113, 115, 119, 0.5);
+}
+
+/* Borderless history area with fade at top and bottom. */
+.history-panel {
+    height: 74px;
+    margin-bottom: 4px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 32%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 32%, #000 82%, transparent 100%);
+}
+
+/* History scrolls normally, while new items stay near the bottom. */
+#historyList {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100%;
+    overflow-y: auto;
+    list-style: none;
+    padding: 8px 4px 10px;
+    scrollbar-color: rgba(127, 255, 212, 0.45) transparent;
+    scrollbar-width: thin;
+}
+
+/* Pushes short history lists down toward the calculator display. */
+#historyList::before {
+    content: "";
+    margin-top: auto;
+}
+
+#historyList::-webkit-scrollbar {
+    width: 4px;
+}
+
+#historyList::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(127, 255, 212, 0.45);
+}
+
+#historyList::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#historyList li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px 6px;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 0.76rem;
+}
+
+#historyList .result {
+    color: rgba(255, 255, 255, 0.82);
+    font-weight: 700;
+}
+
+#historyList .empty-history {
+    justify-content: center;
+}
+
+/* Display area for the current expression or result. */
+.display-panel {
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 18px 10px 10px;
+    margin-bottom: 4px;
+    background: transparent;
+    font-size: clamp(2.2rem, 11vw, 2.8rem);
+    font-weight: 500;
+    text-align: right;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+input::placeholder {
+    color: #ffffff;
+}
+
+/* Small pill-style utility button styling, kept for future controls. */
+.utility-button {
+    min-width: 58px;
+    min-height: 28px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Four-column calculator keypad. */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* Circular buttons matching the first UI style. */
+.keypad button {
+    width: 60px;
+    height: 60px;
+    justify-self: center;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #ffffff;
+    font-size: 1.6rem;
+    font-weight: 500;
+    box-shadow: -8px -8px 15px rgba(255, 255, 255, 0.1),
+        5px 5px 15px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+/* Simple hover and press feedback. */
+.keypad button:hover,
+.utility-button:hover {
+    background: rgba(255, 255, 255, 0.07);
+    transform: translateY(-2px);
+}
+
+.keypad button:active,
+.utility-button:active {
+    transform: scale(0.95);
+}
+
+.keypad .btn {
+    background-color: orange;
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(255, 165, 0, 0.35);
+}
+
+.keypad .oprtor {
+    color: aquamarine;
+}
+
+.keypad .danger {
+    color: #ff7777;
+}
+
+/* Keeps the calculator comfortable on small mobile screens. */
+@media (max-width: 380px) {
+    .calculator {
+        width: min(100%, 324px);
+        padding: 16px;
+    }
+
+    .keypad button {
+        width: 54px;
+        height: 54px;
+        font-size: 1.38rem;
+    }
+}

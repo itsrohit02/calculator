@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="calculator" aria-label="Smart calculator">
+            <!-- Calculation history appears above the display and fades through CSS. -->
+            <aside class="history-panel" aria-label="Calculation history">
+                <ul id="historyList">
+                    <li class="empty-history">No calculations yet</li>
+                </ul>
+            </aside>
+
+            <!-- Main calculator display. -->
+            <div class="display-panel">
+                <input type="text" placeholder="0" id="inputboxs" aria-label="Calculator display" autocomplete="off">
+            </div>
+
+            <!-- Calculator buttons. Button text is read by JavaScript. -->
+            <div class="keypad" aria-label="Calculator buttons">
+                <button class="oprtor danger">AC</button>
+                <button class="oprtor">DEL</button>
+                <button class="oprtor">%</button>
+                <button class="oprtor">/</button>
+
+                <button>7</button>
+                <button>8</button>
+                <button>9</button>
+                <button class="oprtor">*</button>
+
+                <button>4</button>
+                <button>5</button>
+                <button>6</button>
+                <button class="oprtor">-</button>
+
+                <button>1</button>
+                <button>2</button>
+                <button>3</button>
+                <button class="oprtor">+</button>
+
+                <button>00</button>
+                <button>0</button>
+                <button>.</button>
+                <button class="btn">=</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
